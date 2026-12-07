@@ -61,7 +61,7 @@ apoyo en general, así que `SKILL.md` los enlaza explícitamente.
 
 ## Sitio de la guía
 
-La carpeta `docs/` es una página estática (HTML y CSS, sin build) con las 8 secciones del workshop.
+La carpeta `docs/` es una página estática (HTML y CSS, sin build) con las 8 secciones del workshop más una de descarga.
 Para verla localmente abre `docs/index.html` en el navegador.
 
 Para publicarla en GitHub Pages: *Settings → Pages → Deploy from a branch →
@@ -73,7 +73,7 @@ rama `main`, carpeta `/docs`*. El archivo `docs/.nojekyll` evita el procesamient
 |---|---|---|
 | 0–3 | Qué es una skill | docs §1 |
 | 3–7 | Anatomía de un `SKILL.md` | docs §2, las skills del repo |
-| 7–10 | Skill vs agente, MCP y CLAUDE.md | docs §3 |
+| 7–10 | Skill vs agente y CLAUDE.md | docs §3 |
 | 10–14 | Demo: usar `revision-a11y-liviana` sobre un ejemplo | ejercicio 1 |
 | 14–18 | **Demo en vivo: generar una skill con Claude** | docs §5 y §7 (prompt) |
 | 18–22 | Tokens: reposo frente a después de invocar | ejercicio 2, docs §6 |
