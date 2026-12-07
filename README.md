@@ -1,7 +1,6 @@
 # Workshop: Skills en Claude Code
 
-Material del workshop **«Skills en Claude Code»** para desarrolladores front-end
-(25 minutos de sesión y 10 de preguntas). También sirve como guía autónoma para
+Material del workshop **«Skills en Claude Code»** para desarrolladores. También sirve como guía autónoma para
 quien no asista.
 
 El caso de ejemplo: una skill que **revisa la accesibilidad de un componente**
@@ -63,26 +62,6 @@ apoyo en general, así que `SKILL.md` los enlaza explícitamente.
 
 La carpeta `docs/` es una página estática (HTML y CSS, sin build) con las 8 secciones del workshop más una de descarga.
 Para verla localmente abre `docs/index.html` en el navegador.
-
-Para publicarla en GitHub Pages: *Settings → Pages → Deploy from a branch →
-rama `main`, carpeta `/docs`*. El archivo `docs/.nojekyll` evita el procesamiento con Jekyll.
-
-## Guion sugerido (25 min)
-
-| Min | Bloque | Dónde |
-|---|---|---|
-| 0–3 | Qué es una skill | docs §1 |
-| 3–7 | Anatomía de un `SKILL.md` | docs §2, las skills del repo |
-| 7–10 | Skill vs agente y CLAUDE.md | docs §3 |
-| 10–14 | Demo: usar `revision-a11y-liviana` sobre un ejemplo | ejercicio 1 |
-| 14–18 | **Demo en vivo: generar una skill con Claude** | docs §5 y §7 (prompt) |
-| 18–22 | Tokens: reposo frente a después de invocar | ejercicio 2, docs §6 |
-| 22–25 | Buenas prácticas y portabilidad con Copilot | docs §7 y §8 |
-
-## Qué falta agregar
-
-- **La skill «generada con Claude».** Se crea en vivo durante la demo y se agrega después
-  en `.claude/skills/<nombre>/`. Usa el prompt de la sección 7 del sitio.
 
 ## Fuentes oficiales
 
