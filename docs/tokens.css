@@ -1,0 +1,98 @@
+/* Design tokens del workshop — extraídos del tema "Driven AI Dark" del PPT.
+   Sin librerías ni fuentes externas. Úsalo con: <link rel="stylesheet" href="tokens.css"> */
+
+:root {
+  color-scheme: dark;
+
+  /* Colores del tema (theme1.xml) */
+  --bg:        #0B0F1A;  /* dk1: fondo de página */
+  --surface:   #131A2B;  /* dk2: tarjetas y paneles */
+  --surface-2: #1B2438;  /* accent6: superficies elevadas, encabezado de código */
+  --border:    #263149;  /* borde de tarjetas y líneas */
+  --border-2:  #2A3550;  /* borde secundario */
+  --text:      #FFFFFF;  /* lt1: títulos */
+  --text-soft: #E6EAF5;  /* lt2: texto de cuerpo */
+  --muted:     #8B95AD;  /* accent5: fuentes, pies, texto secundario */
+
+  /* Acentos con significado (igual que en el PPT) */
+  --violet: #A78BFA;     /* accent1: etiquetas, "guiada por un documento", enlaces visitados */
+  --teal:   #4DD6C4;     /* accent2: "guiada por una verificación", enlaces */
+  --amber:  #F5B14C;     /* accent3: "guiada por el prompt" */
+  --coral:  #FF7A6B;     /* accent4: alertas, límites y riesgos */
+
+  /* Tipografía: solo fuentes del sistema */
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: "Courier New", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Formas */
+  --radius-card: 14px;   /* roundRect del PPT */
+  --radius-pill: 999px;  /* puntos de progreso y etiquetas */
+  --space: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-soft);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Etiqueta de sección: "// 05 · GUIADA POR UN DOCUMENTO" */
+.eyebrow {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+/* Título con cursor final: "SPDD_" */
+h1, h2 { color: var(--text); font-weight: 700; line-height: 1.15; }
+h2::after { content: "_"; color: var(--violet); }
+
+/* Subetiquetas: "DEFINICIÓN", "IMPULSADA POR", "CASO REAL" */
+.label {
+  display: block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+/* Tarjeta */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: calc(var(--space) * 1.25);
+}
+
+/* Bloque de código tipo ventana, con los tres puntos del PPT */
+.code { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.code__bar {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .6rem 1rem; background: var(--surface-2);
+  font-family: var(--font-mono); font-size: .8rem; color: var(--muted);
+}
+.code__bar i { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; }
+.code__bar i:nth-child(1) { background: var(--coral); }
+.code__bar i:nth-child(2) { background: var(--amber); }
+.code__bar i:nth-child(3) { background: var(--teal); }
+.code pre { margin: 0; padding: 1rem; overflow-x: auto; font-family: var(--font-mono); font-size: .9rem; color: var(--text-soft); }
+
+/* Puntos de progreso (arriba a la derecha en el PPT) */
+.dots { display: flex; gap: .4rem; }
+.dots span { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid var(--border); }
+.dots span.is-active { background: var(--violet); border-color: var(--violet); }
+
+/* Fuentes y pies */
+.source { font-size: .8rem; color: var(--muted); }
+
+/* Enlaces y foco accesible */
+a { color: var(--teal); }
+a:visited { color: var(--violet); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills en Claude Code · Workshop</title>
+  <meta name="description" content="Guía del workshop «Skills en Claude Code» para desarrolladores front-end: qué es una skill, cómo crearla, cuánto cuesta en tokens y qué tan portable es el formato.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="layout">
+    <nav class="lateral" aria-label="Secciones de la guía">
+      <p class="marca">Skills en Claude Code</p>
+      <p class="total">Lectura total: <strong><span id="total-min">12</span> min</strong></p>
+
+      <ol>
+        <li><a href="#que-es"><span class="num">01</span><span class="nombre">Qué es una skill</span><span class="meta"><span class="nav-tiempo" data-seccion="que-es">1 min</span></span></a></li>
+        <li><a href="#anatomia"><span class="num">02</span><span class="nombre">Cómo se ve a mano</span><span class="meta"><span class="nav-tiempo" data-seccion="anatomia">1 min</span></span></a></li>
+        <li><a href="#comparacion"><span class="num">03</span><span class="nombre">Skill vs agente, MCP y CLAUDE.md</span><span class="meta"><span class="nav-tiempo" data-seccion="comparacion">2 min</span></span></a></li>
+        <li><a href="#cuando-crear"><span class="num">04</span><span class="nombre">Cuándo crear una skill</span><span class="meta"><span class="nav-tiempo" data-seccion="cuando-crear">1 min</span></span></a></li>
+        <li><a href="#crear"><span class="num">05</span><span class="nombre">Crearla con Claude Code</span><span class="meta"><span class="nav-tiempo" data-seccion="crear">1 min</span></span></a></li>
+        <li><a href="#tokens"><span class="num">06</span><span class="nombre">Tokens: costo y ahorro</span><span class="meta"><span class="nav-tiempo" data-seccion="tokens">2 min</span></span></a></li>
+        <li><a href="#buenas-practicas"><span class="num">07</span><span class="nombre">Buenas prácticas y prompt</span><span class="meta"><span class="nav-tiempo" data-seccion="buenas-practicas">2 min</span></span></a></li>
+        <li><a href="#copilot"><span class="num">08</span><span class="nombre">Claude Code vs Copilot</span><span class="meta"><span class="nav-tiempo" data-seccion="copilot">2 min</span></span></a></li>
+      </ol>
+    </nav>
+
+    <main id="contenido" tabindex="-1">
+      <header class="portada">
+        <p class="eyebrow">Workshop · Skills en Claude Code</p>
+        <h1>Skills en Claude Code</h1>
+        <p class="bajada">Guía para desarrolladores. Caso de principio a fin: una <strong class="por-verificar">skill</strong>  que revisa la accesibilidad de un componente.</p>
+
+      </header>
+
+      <!-- 1 -->
+      <section id="que-es" aria-labelledby="h-que-es">
+        <p class="eyebrow">01 · Qué es una skill <span class="tiempo" data-seccion="que-es">· 1 min de lectura</span></p>
+        <h2 id="h-que-es">Qué es una skill</h2>
+        <p>Una carpeta con un <code>SKILL.md</code>: instrucciones en Markdown más metadatos. Claude la carga <strong>solo cuando hace falta</strong>.</p>
+
+        <h3 class="label">Cómo funciona</h3>
+        <ol class="flujo">
+          <li class="paso"><span class="paso__n">1</span><strong>Pides algo</strong><span>«¿Este componente es accesible?»</span></li>
+          <li class="paso"><span class="paso__n">2</span><strong>Claude mira el listado</strong><span>Nombre y <code>description</code> de cada skill, siempre presentes</span></li>
+          <li class="paso"><span class="paso__n">3</span><strong>Carga el SKILL.md</strong><span>Solo si coincide, o si escribes <code>/nombre</code></span></li>
+          <li class="paso"><span class="paso__n">4</span><strong>Responde</strong><span>Siguiendo los pasos de la skill</span></li>
+        </ol>
+
+        <h3 class="label">Ejemplo del repo</h3>
+        <div class="code">
+          <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>estructura</span></div>
+<pre tabindex="0" role="region" aria-label="Estructura de carpetas de las dos skills del repo"><code>.claude/skills/
+├── revision-a11y/            ← a mano, un solo archivo
+│   └── SKILL.md
+└── revision-a11y-liviana/    ← detalle en archivos de apoyo
+    ├── SKILL.md
+    └── references/</code></pre>
+        </div>
+        <p class="source">Fuente oficial: <a href="https://code.claude.com/docs/en/skills">Extend Claude with skills (Claude Code docs)</a>.</p>
+      </section>
+
+      <!-- 2 -->
+      <section id="anatomia" aria-labelledby="h-anatomia">
+        <p class="eyebrow">02 · Cómo se ve a mano <span class="tiempo" data-seccion="anatomia">· 1 min de lectura</span></p>
+        <h2 id="h-anatomia">Anatomía de un SKILL.md</h2>
+        <p>Dos partes: <strong>frontmatter</strong> entre líneas <code>---</code> (en la primera línea del archivo) y <strong>cuerpo</strong> en Markdown.</p>
+
+        <div class="anatomia">
+          <div class="code">
+            <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>revision-a11y-liviana/SKILL.md · resumido</span></div>
+<pre tabindex="0" role="region" aria-label="SKILL.md resumido con sus tres partes marcadas del 1 al 3"><code><span class="zona zona--meta">---                                                  <mark class="n">1</mark>
+name: revision-a11y-liviana
+description: Chequeo rápido de accesibilidad de un
+  componente... Úsala cuando pregunten "¿este
+  componente es accesible?"...
+---</span>
+<span class="zona zona--cuerpo"># Revisión de accesibilidad (versión liviana)       <mark class="n">2</mark>
+
+## Pasos
+1. Obtén el código.
+2. Detecta qué aplica y lee solo esas referencias:</span>
+<span class="zona zona--apoyo">   - ARIA → [references/aria.md](references/aria.md) <mark class="n">3</mark></span></code></pre>
+          </div>
+          <ol class="leyenda">
+            <li><mark class="n">1</mark><div><strong>Frontmatter</strong><span>Metadatos. Aquí usamos solo <code>name</code> y <code>description</code>.</span></div></li>
+            <li><mark class="n">2</mark><div><strong>Cuerpo</strong><span>Los pasos que Claude sigue al cargar la skill.</span></div></li>
+            <li><mark class="n">3</mark><div><strong>Archivos de apoyo</strong><span>Se enlazan desde el cuerpo y se leen solo si hacen falta.</span></div></li>
+          </ol>
+        </div>
+
+        <h3 class="label">Campos de frontmatter</h3>
+        <ul class="chips" aria-label="Campos de frontmatter">
+          <li class="chip chip--usado"><code>name</code> <span>usado aquí</span></li>
+          <li class="chip chip--usado"><code>description</code> <span>usado aquí</span></li>
+          <li class="chip"><code>disable-model-invocation</code></li>
+          <li class="chip"><code>allowed-tools</code></li>
+          <li class="chip"><code>context</code></li>
+          <li class="chip"><code>paths</code></li>
+          <li class="chip"><code>hooks</code></li>
+        </ul>
+        <div class="card card--coral">
+          <h3 class="label label--coral">Límite</h3>
+          <p>Un campo mal escrito se ignora <strong>sin avisar</strong>. Los nombres deben coincidir exactamente.</p>
+        </div>
+        <p>Carpetas de apoyo opcionales que recomienda el estándar Agent Skills: <code>scripts/</code> (código), <code>references/</code> (documentación) y <code>assets/</code> (recursos).</p>
+        <p>Ubicaciones: <code>.claude/skills/&lt;nombre&gt;/</code> (proyecto, se versiona) y <code>~/.claude/skills/&lt;nombre&gt;/</code> (personal). Con el mismo nombre gana enterprise sobre personal, y personal sobre proyecto.</p>
+        <p class="source">Fuente oficial: <a href="https://code.claude.com/docs/en/skills">Claude Code docs: skills (frontmatter y ubicaciones)</a> · <a href="https://agentskills.io/specification">Especificación Agent Skills</a>.</p>
+      </section>
+
+      <!-- 3 -->
+      <section id="comparacion" aria-labelledby="h-comparacion">
+        <p class="eyebrow">03 · Skill vs agente, MCP y CLAUDE.md <span class="tiempo" data-seccion="comparacion">· 2 min de lectura</span></p>
+        <h2 id="h-comparacion">Skill vs agente, MCP y CLAUDE.md</h2>
+        <p>Cuatro piezas, cuatro preguntas distintas. No compiten: se combinan.</p>
+
+        <div class="piezas">
+          <article class="card pieza">
+            <h3 class="label">CLAUDE.md</h3>
+            <p class="pregunta">¿Qué debe saber Claude siempre?</p>
+            <p>Reglas e información del proyecto que aplican en toda conversación. Debe ser corto: la documentación recomienda menos de 200 líneas.</p>
+            <p class="carga"><span class="carga__k">Ejemplo</span> «Usamos TypeScript estricto»</p>
+          </article>
+          <article class="card pieza">
+            <h3 class="label">Skill</h3>
+            <p class="pregunta">¿Cómo se hace esta tarea?</p>
+            <p>Un procedimiento o conocimiento reutilizable, escrito en un <code>SKILL.md</code>. Claude lo carga cuando lo necesita.</p>
+            <p class="carga"><span class="carga__k">Ejemplo</span> «Revisar accesibilidad en 7 pasos»</p>
+          </article>
+          <article class="card pieza">
+            <h3 class="label">Subagente</h3>
+            <p class="pregunta">¿Quién lo hace sin llenar mi conversación?</p>
+            <p>Un asistente con su propia ventana de contexto. A tu conversación solo vuelve un resumen.</p>
+            <p class="carga"><span class="carga__k">Ejemplo</span> Auditar 40 componentes y recibir solo las conclusiones</p>
+          </article>
+          <article class="card pieza">
+            <h3 class="label">MCP</h3>
+            <p class="pregunta">¿Con qué sistema externo me conecto?</p>
+            <p>Da acceso a herramientas, bases de datos y APIs externas mediante el Model Context Protocol.</p>
+            <p class="carga"><span class="carga__k">Ejemplo</span> Consultar una base de datos o un gestor de tickets</p>
+          </article>
+        </div>
+
+        <h3 class="label">Cuándo entra al contexto</h3>
+        <div class="carriles">
+          <div class="card carril carril--siempre">
+            <h4 class="carril__t">Siempre</h4>
+            <p>Su contenido completo, en cada petición.</p>
+            <ul class="chips" aria-label="Piezas que entran siempre"><li class="chip">CLAUDE.md</li></ul>
+          </div>
+          <div class="card carril carril--indice">
+            <h4 class="carril__t">El índice siempre, el detalle al usarse</h4>
+            <ul>
+              <li><strong>Skill:</strong> nombre y descripción siempre. Contenido completo, al usarla.</li>
+              <li><strong>MCP:</strong> nombres de herramientas siempre. Esquemas completos, al usarlas.</li>
+            </ul>
+          </div>
+          <div class="card carril carril--aparte">
+            <h4 class="carril__t">Aparte</h4>
+            <p><strong>Subagente:</strong> trabaja en su propio contexto, aislado del tuyo.</p>
+          </div>
+        </div>
+
+        <h3 class="label">Cómo se combinan</h3>
+        <ul class="lista-ok">
+          <li>MCP da <strong>acceso</strong> (herramientas y datos). La skill da el <strong>procedimiento</strong>. La documentación los presenta como complementarios.</li>
+          <li>Una skill puede ejecutarse dentro de un subagente con <code>context: fork</code>.</li>
+          <li>Cuando una sección de CLAUDE.md crece hasta ser un procedimiento, conviene pasarla a una skill.</li>
+        </ul>
+        <p class="source">Fuentes oficiales:
+          <a href="https://code.claude.com/docs/en/features-overview">Extend Claude Code (features overview)</a> ·
+          <a href="https://code.claude.com/docs/en/sub-agents">Subagentes</a> ·
+          <a href="https://code.claude.com/docs/en/mcp">MCP</a> ·
+          <a href="https://code.claude.com/docs/en/memory">CLAUDE.md y memoria</a> ·
+          <a href="https://code.claude.com/docs/en/skills">Skills</a>.</p>
+      </section>
+
+      <!-- 4 -->
+      <section id="cuando-crear" aria-labelledby="h-cuando">
+        <p class="eyebrow">04 · Cuándo crear una skill <span class="tiempo" data-seccion="cuando-crear">· 1 min de lectura</span></p>
+        <h2 id="h-cuando">Cuándo crear una skill</h2>
+        <p>La documentación la sugiere cuando una sección de CLAUDE.md se volvió procedimiento. Estas señales son el criterio del workshop, no una lista oficial.</p>
+
+        <div class="par">
+          <div class="card card--teal">
+            <h3 class="label label--teal">Sí, crea una skill si…</h3>
+            <ul class="lista-ok">
+              <li>Repites el mismo prompt largo cada semana</li>
+              <li>El equipo lo hace de formas distintas</li>
+              <li>Es demasiado largo para CLAUDE.md</li>
+              <li>Necesita checklists o plantillas de apoyo</li>
+            </ul>
+          </div>
+          <div class="card card--amber">
+            <h3 class="label label--amber">No, mejor otra cosa si…</h3>
+            <ul class="lista-no">
+              <li>Es una regla corta y siempre aplicable → <strong>CLAUDE.md</strong></li>
+              <li>Debe cumplirse sí o sí → <strong>hook</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="label">Ejemplo del repo: revisión de accesibilidad</h3>
+        <ul class="chips" aria-label="Señales que cumple la revisión de accesibilidad">
+          <li class="chip chip--ok">Se repite</li>
+          <li class="chip chip--ok">Conviene estandarizarla</li>
+          <li class="chip chip--ok">Checklist largo</li>
+          <li class="chip chip--ok">No se necesita siempre</li>
+        </ul>
+        <p class="source">Fuentes oficiales: <a href="https://code.claude.com/docs/en/skills">Claude Code docs: skills</a> · <a href="https://code.claude.com/docs/en/memory">memory</a>.</p>
+      </section>
+
+      <!-- 5 -->
+      <section id="crear" aria-labelledby="h-crear">
+        <p class="eyebrow">05 · Cómo crear una skill <span class="tiempo" data-seccion="crear">· 1 min de lectura</span></p>
+        <h2 id="h-crear">Crearla con Claude Code</h2>
+        <p>Tres caminos. Todos terminan en un <code>SKILL.md</code> editable.</p>
+
+        <ol class="pasos3">
+          <li class="card">
+            <h3 class="label">A · A mano</h3>
+            <p>Crea la carpeta, escribe el archivo y prueba.</p>
+          </li>
+          <li class="card">
+            <h3 class="label">B · Que Claude la escriba</h3>
+            <p>Describe el procedimiento y pídele el <code>SKILL.md</code>. Usa el prompt de la sección 7. Es la demo en vivo.</p>
+          </li>
+          <li class="card">
+            <h3 class="label">C · Plugin skill-creator</h3>
+            <p>Plugin oficial que automatiza el ciclo de creación y evaluación de skills.</p>
+          </li>
+        </ol>
+
+        <div class="code">
+          <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>terminal</span></div>
+<pre tabindex="0" role="region" aria-label="Comandos para crear una skill"><code># A · a mano
+mkdir -p .claude/skills/mi-skill
+# crear .claude/skills/mi-skill/SKILL.md
+
+# C · plugin oficial
+/plugin install skill-creator@claude-plugins-official</code></pre>
+        </div>
+
+        <div class="card card--teal">
+          <h3 class="label label--teal">Verifica que se detectó</h3>
+          <ul class="chips" aria-label="Comandos de verificación">
+            <li class="chip"><code>/skills</code> <span>lista las skills</span></li>
+            <li class="chip"><code>/reload-skills</code> <span>si no aparece</span></li>
+            <li class="chip"><code>/context</code> <span>cuánto ocupan</span></li>
+            <li class="chip"><code>claude plugin validate .claude/skills</code> <span>frontmatter ilegible</span></li>
+          </ul>
+        </div>
+        <p><strong>Ejemplo del repo:</strong> ejercicio 3 (<code>ejercicios/03-afinar-description/</code>). Cambias la <code>description</code> y ves qué skill se activa.</p>
+        <p class="source">Fuente oficial: <a href="https://code.claude.com/docs/en/skills">Claude Code docs: skills</a> · <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator">plugin skill-creator</a>.</p>
+      </section>
+
+      <!-- 6 -->
+      <section id="tokens" aria-labelledby="h-tokens">
+        <p class="eyebrow">06 · Tokens <span class="tiempo" data-seccion="tokens">· 2 min de lectura</span></p>
+        <h2 id="h-tokens">Costo y cómo gastar menos</h2>
+        <p>Una skill no pesa siempre lo mismo. Se carga en <strong>tres niveles</strong>, de menos a más contexto: como un índice, el capítulo y los anexos.</p>
+
+        <ol class="niveles">
+          <li class="nivel">
+            <span class="nivel__n">Nivel 1 · el índice</span>
+            <strong>Siempre</strong>
+            <span class="nivel__q"><code>name</code> y <code>description</code> de cada skill</span>
+            <span class="nivel__c">≈ 100 tokens por skill</span>
+          </li>
+          <li class="nivel">
+            <span class="nivel__n">Nivel 2 · el capítulo</span>
+            <strong>Al usarla</strong>
+            <span class="nivel__q">El <code>SKILL.md</code> completo</span>
+            <span class="nivel__c">Recomendado: menos de 5.000 tokens y 500 líneas</span>
+          </li>
+          <li class="nivel">
+            <span class="nivel__n">Nivel 3 · los anexos</span>
+            <strong>Solo si Claude los lee</strong>
+            <span class="nivel__q">Archivos de apoyo: <code>references/</code>, <code>scripts/</code>…</span>
+            <span class="nivel__c">0 hasta que se leen</span>
+          </li>
+        </ol>
+        <p class="nota-fuente"><code>references/</code>, <code>scripts/</code> y <code>assets/</code> son las carpetas opcionales que recomienda el estándar Agent Skills.</p>
+
+        <h3 class="label">Qué significa para las dos skills del repo</h3>
+        <figure class="figura">
+          <div class="barras" role="img" aria-label="Líneas de instrucciones cargadas al invocar. revision-a11y: 144 líneas, todas siempre. revision-a11y-liviana: 52 líneas siempre, y hasta 153 líneas más solo si Claude lee los archivos de apoyo. Escala en líneas, no en tokens.">
+            <div class="barra-fila">
+              <span class="barra-nombre">revision-a11y (todo en el nivel 2)</span>
+              <div class="barra-pista"><span class="barra-seg barra-seg--base" style="--w:70.2%">144 líneas · siempre al invocar</span></div>
+            </div>
+            <div class="barra-fila">
+              <span class="barra-nombre">revision-a11y-liviana (detalle en el nivel 3)</span>
+              <div class="barra-pista">
+                <span class="barra-seg barra-seg--liviana" style="--w:25.4%">52</span><span class="barra-seg barra-seg--opcional" style="--w:74.6%">hasta +153 · solo si Claude las lee</span>
+              </div>
+            </div>
+            <p class="escala">Escala: líneas de instrucciones. No son tokens.</p>
+          </div>
+          <figcaption>La liviana lee de <code>references/</code> solo las categorías que aplican al componente. Mídelo con <code>/context</code> <em>después</em> de invocar cada una (ejercicio 2).</figcaption>
+        </figure>
+
+        <h3 class="label">Cómo gastar menos</h3>
+        <ul class="lista-ok">
+          <li><strong>Mueve el detalle al nivel 3.</strong> <code>SKILL.md</code> con pasos y criterios; checklists en archivos aparte.</li>
+          <li><strong>Escribe descripciones precisas, no largas.</strong> El nivel 1 se paga en cada turno.</li>
+          <li><strong>Flujos manuales:</strong> con <code>disable-model-invocation: true</code> la descripción ni siquiera entra al contexto.</li>
+        </ul>
+
+        <div class="card">
+          <h3 class="label">En Claude Code</h3>
+          <ul>
+            <li>El listado de descripciones usa hasta el 1 % de la ventana de contexto, y cada entrada se corta en 1.536 caracteres.</li>
+            <li>Al compactar la conversación, se reincorpora la última invocación de cada skill: hasta 5.000 tokens por skill y 25.000 en total.</li>
+          </ul>
+        </div>
+        <p class="source">Fuentes oficiales:
+          <a href="https://agentskills.io/specification">Especificación Agent Skills</a> ·
+          <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills overview</a> ·
+          <a href="https://code.claude.com/docs/en/skills">Claude Code docs: skills</a> ·
+          <a href="https://code.claude.com/docs/en/features-overview">Context cost by feature</a>.</p>
+      </section>
+
+      <!-- 7 -->
+      <section id="buenas-practicas" aria-labelledby="h-bp">
+        <p class="eyebrow">07 · Buenas prácticas <span class="tiempo" data-seccion="buenas-practicas">· 2 min de lectura</span></p>
+        <h2 id="h-bp">Buenas prácticas y prompt para generar skills</h2>
+        <p>La <code>description</code> decide cuándo se activa la skill. Compara:</p>
+
+        <div class="par">
+          <div class="code code--coral">
+            <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>description débil</span></div>
+<pre tabindex="0" role="region" aria-label="Ejemplo de description débil"><code>description: Revisa accesibilidad.</code></pre>
+            <p class="nota nota--coral">Sin frases reales ni límites de uso.</p>
+          </div>
+          <div class="code code--teal">
+            <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>description fuerte</span></div>
+<pre tabindex="0" role="region" aria-label="Ejemplo de description fuerte"><code>description: Chequeo rápido de
+  accesibilidad de un componente. Úsala
+  cuando pregunten "¿este componente es
+  accesible?". Para una auditoría completa,
+  usa revision-a11y.</code></pre>
+            <p class="nota nota--teal">Qué hace, cuándo usarla y a qué derivar.</p>
+          </div>
+        </div>
+
+        <h3 class="label">Reglas rápidas</h3>
+        <ul class="chips" aria-label="Reglas rápidas">
+          <li class="chip">Qué hace y cuándo usarla, en ese orden</li>
+          <li class="chip">Cuerpo conciso</li>
+          <li class="chip">Archivos de apoyo enlazados directo desde <code>SKILL.md</code> (un solo nivel)</li>
+          <li class="chip">Directorio en minúsculas con guiones, igual al <code>name</code></li>
+          <li class="chip">Skills parecidas: diferencia el alcance, no sumes palabras</li>
+          <li class="chip">Prueba con frase natural y con <code>/nombre</code></li>
+          <li class="chip">Reglas obligatorias: usa hooks</li>
+        </ul>
+
+        <h3 class="label">Prompt para que Claude genere una skill</h3>
+        <div class="code">
+          <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>prompt.txt</span></div>
+<pre tabindex="0" role="region" aria-label="Prompt para generar una skill"><code>Crea una skill para Claude Code en .claude/skills/&lt;nombre&gt;/SKILL.md.
+
+Tarea que debe resolver: &lt;describe el procedimiento&gt;
+Quién la usa y cuándo: &lt;equipo, momento del flujo&gt;
+Entrada que recibe: &lt;código, ruta, texto&gt;
+Salida esperada: &lt;formato del resultado&gt;
+
+Requisitos:
+- Frontmatter con solo name y description.
+- name en minúsculas con guiones, igual al directorio.
+- description: qué hace y cuándo usarla, con 3-5 frases reales
+  que diría un usuario. Menos de 1.000 caracteres.
+- SKILL.md corto (menos de 150 líneas). Si hay checklists largos,
+  muévelos a references/ y enlázalos indicando cuándo leerlos.
+- No inventes datos ni criterios que no puedas respaldar.
+- Al terminar, dime cómo probarla con una frase natural.</code></pre>
+        </div>
+        <p><strong>Ejemplo del repo:</strong> las descriptions de <code>revision-a11y</code> y <code>revision-a11y-liviana</code> siguen esta fórmula, con las frases dentro de <code>description</code> y sin <code>when_to_use</code>, para mantener el formato portable.</p>
+        <p class="source">Fuentes oficiales: <a href="https://code.claude.com/docs/en/skills">Claude Code docs: skills</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a>.</p>
+      </section>
+
+      <!-- 8 -->
+      <section id="copilot" aria-labelledby="h-copilot">
+        <p class="eyebrow">08 · Portabilidad <span class="tiempo" data-seccion="copilot">· 2 min de lectura</span></p>
+        <h2 id="h-copilot">Claude Code vs Copilot: portabilidad del formato</h2>
+        <p>Ambas documentaciones describen las skills como un estándar abierto (Agent Skills). Si usas solo lo que comparten, la misma carpeta sirve en los dos.</p>
+
+        <div class="venn">
+          <div class="card venn__lado">
+            <h3 class="label">Solo Claude Code</h3>
+            <ul>
+              <li><code>name</code> es opcional (por defecto, el nombre del directorio)</li>
+              <li>Listado con tope de 1.536 caracteres por skill</li>
+              <li>Campos propios: <code>when_to_use</code>, <code>hooks</code>, <code>paths</code>, <code>model</code>, <code>effort</code>, <code>agent</code>…</li>
+            </ul>
+          </div>
+          <div class="card card--violet venn__centro">
+            <h3 class="label">En ambos</h3>
+            <ul>
+              <li>Directorio con <code>SKILL.md</code></li>
+              <li><code>name</code> + <code>description</code></li>
+              <li><code>.claude/skills/</code> en el proyecto</li>
+              <li>Opcionales: <code>license</code>, <code>allowed-tools</code></li>
+              <li>Claude Code y VS Code: <code>argument-hint</code>, <code>user-invocable</code>, <code>disable-model-invocation</code>, <code>context</code></li>
+            </ul>
+          </div>
+          <div class="card venn__lado">
+            <h3 class="label">Solo Copilot / VS Code</h3>
+            <ul>
+              <li><code>name</code> obligatorio: minúsculas, números y guiones, máx. 64, igual al directorio</li>
+              <li>VS Code no carga la skill, sin avisar, si el nombre no coincide con el directorio o tiene caracteres inválidos</li>
+              <li><code>description</code> obligatoria, máx. 1.024 caracteres</li>
+              <li>Proyecto: <code>.github/skills/</code> o <code>.agents/skills/</code></li>
+              <li>Personal: <code>~/.copilot/skills/</code> o <code>~/.agents/skills/</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card card--teal">
+          <h3 class="label label--teal">Para que funcione en ambos</h3>
+          <ul class="lista-ok">
+            <li>Pon siempre <code>name</code>, en minúsculas con guiones e <strong>igual al nombre del directorio</strong>.</li>
+            <li>Mantén la <code>description</code> por debajo de 1.024 caracteres.</li>
+            <li>Guarda la skill en <code>.claude/skills/</code>: Copilot la lee ahí.</li>
+          </ul>
+        </div>
+        <div class="card card--coral">
+          <h3 class="label label--coral">Límite</h3>
+          <p><code>allowed-tools</code> es experimental en el estándar: «el soporte puede variar entre implementaciones». Por eso las skills de este repo no lo usan.</p>
+        </div>
+
+        <h3 class="label">Dónde funcionan las skills en Copilot</h3>
+        <ul class="chips" aria-label="Superficies de Copilot con soporte de skills">
+          <li class="chip chip--ok">App de Copilot</li>
+          <li class="chip chip--ok">Copilot CLI</li>
+          <li class="chip chip--ok">Cloud agent</li>
+          <li class="chip chip--ok">Code review en GitHub.com</li>
+          <li class="chip chip--ok">VS Code <span>desde 1.108</span></li>
+          <li class="chip chip--ok">Visual Studio <span>desde 18.6</span></li>
+          <li class="chip chip--ok">JetBrains <span>preview, desde 1.5.64</span></li>
+        </ul>
+        <ul class="chips" aria-label="IDE sin soporte de skills según la matriz">
+          <li class="chip chip--no">Eclipse <span>sin soporte</span></li>
+          <li class="chip chip--no">Xcode <span>sin soporte</span></li>
+          <li class="chip chip--no">NeoVim <span>sin soporte</span></li>
+        </ul>
+        <p class="nota-fuente">Versiones según la matriz de características de GitHub, que está en public preview y puede cambiar.</p>
+
+        <p><strong>Ejemplo del repo:</strong> las dos skills cumplen los límites de ambos: <code>name</code> en minúsculas con guiones (menos de 64) igual al directorio, y <code>description</code> de menos de 1.024 caracteres.</p>
+        <p class="source">Fuentes oficiales:
+          <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/about-agent-skills">GitHub Docs: About agent skills</a> ·
+          <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/copilot-feature-matrix">GitHub Docs: matriz de características</a> ·
+          <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills">Skills en el cloud agent</a> ·
+          <a href="https://code.visualstudio.com/docs/agents/reference/agent-skills-reference">VS Code: Agent skills reference</a> ·
+          <a href="https://agentskills.io/specification">Especificación Agent Skills</a> ·
+          <a href="https://code.claude.com/docs/en/skills">Claude Code docs: skills</a>.</p>
+      </section>
+
+      <footer>
+        <p class="source">Repositorio del workshop «Skills en Claude Code». Material didáctico; contenido contrastado con la documentación oficial el 6 de diciembre de 2026; esa documentación cambia con frecuencia.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

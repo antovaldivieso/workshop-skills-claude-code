@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Menú de usuario</title>
+  <style>
+    .menu { position: relative; display: inline-block; }
+    .menu-boton { padding: 8px 16px; cursor: pointer; background: #eee; }
+    .menu-lista { display: none; position: absolute; background: #fff; border: 1px solid #ccc;
+                  list-style: none; margin: 0; padding: 0; min-width: 160px; }
+    .menu:hover .menu-lista { display: block; }
+    .menu-lista li { padding: 8px 16px; cursor: pointer; }
+    .menu-lista li:hover { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <div class="menu">
+    <div class="menu-boton">Mi cuenta ▾</div>
+    <ul class="menu-lista">
+      <li onclick="ir('perfil')">Perfil</li>
+      <li onclick="ir('pedidos')">Pedidos</li>
+      <li onclick="ir('salir')">Cerrar sesión</li>
+    </ul>
+  </div>
+
+  <script>
+    function ir(destino) { console.log('Ir a', destino); }
+  </script>
+</body>
+</html>

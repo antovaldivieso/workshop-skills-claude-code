@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Botón de favoritos</title>
+  <style>
+    .btn { display: inline-block; padding: 8px 16px; background: #0b57d0; color: #fff;
+           border-radius: 4px; cursor: pointer; }
+    .fav { display: inline-block; font-size: 24px; cursor: pointer; }
+    .fav.activo { color: #d4a000; }
+  </style>
+</head>
+<body>
+  <h1>Producto</h1>
+  <div class="btn" onclick="comprar()">Comprar</div>
+  <span class="fav" id="fav" onclick="alternarFavorito()">★</span>
+
+  <script>
+    function comprar() { alert('Compra realizada'); }
+    function alternarFavorito() {
+      document.getElementById('fav').classList.toggle('activo');
+    }
+  </script>
+</body>
+</html>

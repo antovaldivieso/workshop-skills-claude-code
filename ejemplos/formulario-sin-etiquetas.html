@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Suscripción</title>
+  <style>
+    input { display: block; margin-bottom: 12px; padding: 8px; width: 260px; border: 1px solid #ccc; }
+    .error { color: red; }
+    .enviar { padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h3>Suscríbete al boletín</h3>
+  <form id="form">
+    <input type="text" placeholder="Nombre">
+    <input type="text" id="email" placeholder="Correo electrónico">
+    <span class="error" id="msg"></span>
+    <input type="submit" class="enviar" value="Enviar">
+  </form>
+
+  <script>
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email');
+      if (!email.value.includes('@')) {
+        email.style.borderColor = 'red';
+        document.getElementById('msg').textContent = 'Correo inválido';
+      }
+    });
+  </script>
+</body>
+</html>

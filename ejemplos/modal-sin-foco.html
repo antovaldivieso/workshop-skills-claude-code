@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Modal de confirmación</title>
+  <style>
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); }
+    .overlay.abierto { display: flex; align-items: center; justify-content: center; }
+    .modal { background: #fff; padding: 24px; border-radius: 8px; max-width: 360px; }
+    .modal .titulo { font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+    button { outline: none; padding: 8px 16px; }
+    .cerrar { float: right; border: 0; background: none; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <button id="abrir">Eliminar cuenta</button>
+
+  <div class="overlay" id="modal">
+    <div class="modal">
+      <button class="cerrar">×</button>
+      <div class="titulo">¿Eliminar cuenta?</div>
+      <p>Esta acción no se puede deshacer.</p>
+      <button id="confirmar">Eliminar</button>
+      <button id="cancelar">Cancelar</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    document.getElementById('abrir').addEventListener('click', () => {
+      modal.classList.add('abierto');
+    });
+    document.getElementById('cancelar').addEventListener('click', () => {
+      modal.classList.remove('abierto');
+    });
+    document.querySelector('.cerrar').addEventListener('click', () => {
+      modal.classList.remove('abierto');
+    });
+  </script>
+</body>
+</html>
