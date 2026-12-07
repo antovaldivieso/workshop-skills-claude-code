@@ -1,32 +1,11 @@
 // Mejoras opcionales (la guía funciona sin JavaScript):
 // - sección activa en el sidebar
-// - tiempo de lectura calculado con el conteo real de palabras
 (function () {
-  var PPM = 200; // palabras por minuto
-
   var enlaces = Array.prototype.slice.call(document.querySelectorAll('.lateral a'));
   var secciones = enlaces
     .map(function (a) { return document.querySelector(a.getAttribute('href')); })
     .filter(Boolean);
   if (!secciones.length) return;
-
-  /* ---------- Tiempo de lectura ---------- */
-  function minutos(seccion) {
-    var palabras = (seccion.textContent || '').trim().split(/\s+/).filter(Boolean).length;
-    return Math.max(1, Math.ceil(palabras / PPM));
-  }
-  var suma = 0;
-  secciones.forEach(function (s) {
-    var m = minutos(s);
-    suma += m;
-    document.querySelectorAll('[data-seccion="' + s.id + '"]').forEach(function (el) {
-      el.textContent = el.classList.contains('nav-tiempo')
-        ? m + ' min'
-        : '· ' + m + ' min de lectura';
-    });
-  });
-  var totalEl = document.getElementById('total-min');
-  if (totalEl) totalEl.textContent = suma;
 
   /* ---------- Sección activa ---------- */
   if (!('IntersectionObserver' in window)) return;
