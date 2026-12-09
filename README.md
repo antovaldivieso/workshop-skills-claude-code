@@ -21,7 +21,7 @@ El caso de ejemplo: una skill que **revisa la accesibilidad de un componente**
 │       ├── SKILL.md              # corto: pasos y criterio de uso
 │       └── references/           # checklists, leídos solo cuando hacen falta
 ├── ejemplos/                     # componentes con fallas conocidas + FALLAS.md (respuestas)
-├── ejercicios/                   # 3 ejercicios guiados, con solución
+├── ejercicios/                   # 3 ejercicios guiados (10 min en total), con solución
 └── docs/                         # sitio estático (GitHub Pages)
 ```
 
@@ -54,9 +54,9 @@ apoyo en general, así que `SKILL.md` los enlaza explícitamente.
 
 ## Ejercicios
 
-1. [Usar la skill sobre un componente](ejercicios/01-usar-la-skill/README.md)
-2. [Comparar el consumo de contexto (después de invocar)](ejercicios/02-comparar-consumo/README.md)
-3. [Afinar la `description`](ejercicios/03-afinar-description/README.md)
+1. [Pregunta y lee](ejercicios/01-preguntar-y-leer/README.md) (3 min)
+2. [Arréglalo y vuelve a revisar](ejercicios/02-arreglar-y-revisar/README.md) (4 min)
+3. [Llámala a mano y compara](ejercicios/03-manual-vs-liviana/README.md) (3 min)
 
 ## Sitio de la guía
 

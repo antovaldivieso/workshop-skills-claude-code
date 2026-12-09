@@ -1,6 +1,6 @@
 ---
 name: revision-a11y
-description: Auditoría de accesibilidad completa y exhaustiva de un componente front-end (HTML, JS, React, Vue, etc.), con informe detallado de hallazgos priorizados y corrección sugerida para cada uno. Úsala cuando el usuario pida una auditoría a11y a fondo, un informe de accesibilidad completo, una revisión WCAG detallada o diga cosas como "haz una auditoría de accesibilidad completa de este componente", "necesito un informe detallado de a11y" o "revisa a fondo la accesibilidad antes de publicar". No la uses para chequeos rápidos de una sola pasada.
+description: Auditoría de accesibilidad completa y exhaustiva de un componente front-end (HTML, JS, React, Vue, etc.), con informe detallado de hallazgos priorizados y corrección sugerida para cada uno. Úsala cuando el usuario pida una auditoría a11y a fondo, un informe de accesibilidad completo, una revisión WCAG detallada o diga cosas como "haz una auditoría de accesibilidad completa de este componente", "necesito un informe detallado de a11y", "haz un informe WCAG a fondo" o "revisa a fondo la accesibilidad antes de publicar". No la uses para chequeos rápidos de una sola pasada.
 ---
 
 # Revisión de accesibilidad (versión manual)

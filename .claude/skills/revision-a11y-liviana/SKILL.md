@@ -1,6 +1,6 @@
 ---
 name: revision-a11y-liviana
-description: Chequeo rápido de accesibilidad de un componente front-end, con los problemas principales ordenados por severidad y un arreglo breve para cada uno. Úsala cuando el usuario pregunte si un componente es accesible o pida una revisión ágil, por ejemplo "¿este componente es accesible?", "revisa la a11y de este botón", "mira si este modal se puede usar con teclado", "chequeo rápido de accesibilidad" o "¿le falta algo de ARIA a esto?". Para una auditoría completa con informe extenso, usa revision-a11y.
+description: Chequeo rápido de accesibilidad de un componente front-end, con los problemas principales ordenados por severidad y un arreglo breve para cada uno. Úsala cuando el usuario pregunte si un componente es accesible o pida una revisión ágil, por ejemplo "¿este componente es accesible?", "revisa la a11y de este componente", "¿ahora sí es accesible?" (tras aplicar arreglos), "mira si este modal se puede usar con teclado", "chequeo rápido de accesibilidad" o "¿le falta algo de ARIA a esto?". Para una auditoría completa con informe extenso, usa revision-a11y.
 ---
 
 # Revisión de accesibilidad (versión liviana)
@@ -43,6 +43,13 @@ corrección breve. El detalle de cada criterio NO está aquí: se lee de
 ```
 
 ## Reglas
+
+- Máximo 6 hallazgos, los más graves primero. Si hay más, di cuántos quedan
+  sin listar. La respuesta debe leerse en menos de un minuto.
+- Si el usuario ya aplicó arreglos y pide revisar de nuevo, di qué hallazgos
+  anteriores quedaron resueltos y cuáles siguen, y da el nuevo veredicto.
+- Si el CSS trae colores en hex/rgb, calcula la relación de contraste en vez
+  de dejarla como "no verificado".
 
 - Cita el código real; no des ejemplos genéricos.
 - No inventes criterios WCAG: si dudas, no los menciones.
