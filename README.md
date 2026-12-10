@@ -9,6 +9,8 @@ El caso de ejemplo: una skill que **revisa la accesibilidad de un componente**
 > Las afirmaciones sobre productos se apoyan en documentación oficial (fuentes al final).
 > Contrastado el 6 de diciembre de 2026; esa documentación cambia con frecuencia.
 
+Link workshop: https://antovaldivieso.github.io/workshop-skills-claude-code/
+
 ## Estructura
 
 ```
