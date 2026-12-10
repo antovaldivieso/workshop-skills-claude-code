@@ -19,7 +19,7 @@
 
       <ol>
         <li><a href="#que-es"><span class="num">01</span><span class="nombre">Qué es una skill</span><span class="meta"><span class="nav-tiempo" data-seccion="que-es">2 min</span></span></a></li>
-        <li><a href="#anatomia"><span class="num">02</span><span class="nombre">Cómo se ve a mano</span><span class="meta"><span class="nav-tiempo" data-seccion="anatomia">3 min</span></span></a></li>
+        <li><a href="#anatomia"><span class="num">02</span><span class="nombre">Cómo se ve una skill</span><span class="meta"><span class="nav-tiempo" data-seccion="anatomia">3 min</span></span></a></li>
         <li><a href="#comparacion"><span class="num">03</span><span class="nombre">Skill vs otros</span><span class="meta"><span class="nav-tiempo" data-seccion="comparacion">3 min</span></span></a></li>
         <li><a href="#cuando-crear"><span class="num">04</span><span class="nombre">Cuándo crear una skill</span><span class="meta"><span class="nav-tiempo" data-seccion="cuando-crear">2 min</span></span></a></li>
         <li><a href="#crear"><span class="num">05</span><span class="nombre">Crearla con Claude Code</span><span class="meta"><span class="nav-tiempo" data-seccion="crear">3 min</span></span></a></li>
@@ -34,7 +34,7 @@
       <header class="portada">
         <p class="eyebrow">Workshop · Skills en Claude Code</p>
         <h1>Skills en Claude Code</h1>
-        <p class="bajada">Guía para desarrolladores. Caso de principio a fin: una <strong class="por-verificar">skill</strong>  que revisa la accesibilidad de un componente.</p>
+        <p class="bajada">Guía para desarrolladores, ejemplos y casos prácticos.</p>
 
       </header>
 
@@ -42,14 +42,14 @@
       <section id="que-es" aria-labelledby="h-que-es">
         <p class="eyebrow">01 · Qué es una skill <span class="tiempo" data-seccion="que-es">· 2 min de lectura</span></p>
         <h2 id="h-que-es">Qué es una skill</h2>
-        <p>Una carpeta con un <code>SKILL.md</code>: instrucciones en Markdown más metadatos. Claude la carga <strong>solo cuando hace falta</strong>.</p>
+        <p>Una carpeta con un <code>SKILL.md</code> que contiene instrucciones para realizar <strong>exclusivamente</strong> una tarea en específico.</p>
 
         <h3 class="label">Cómo funciona</h3>
         <ol class="flujo">
           <li class="paso"><span class="paso__n">1</span><strong>Pides algo</strong><span>«¿Este componente es accesible?»</span></li>
-          <li class="paso"><span class="paso__n">2</span><strong>Claude mira el listado</strong><span>Nombre y <code>description</code> de cada skill, siempre presentes</span></li>
-          <li class="paso"><span class="paso__n">3</span><strong>Carga el SKILL.md</strong><span>Solo si coincide, o si escribes <code>/nombre</code></span></li>
-          <li class="paso"><span class="paso__n">4</span><strong>Responde</strong><span>Siguiendo los pasos de la skill</span></li>
+          <li class="paso"><span class="paso__n">2</span><strong>Claude mira el listado de skills</strong><span>Nombre y <code>description</code> de cada skill, siempre presentes</span></li>
+          <li class="paso"><span class="paso__n">3</span><strong>Carga el SKILL.md</strong><span>Solo si coincide, o si invocas manualmente el <code>/nombre</code></span></li>
+          <li class="paso"><span class="paso__n">4</span><strong>Responde</strong><span>Siguiendo los pasos especificados en la skill</span></li>
         </ol>
 
         <h3 class="label">Ejemplo del repo</h3>
@@ -67,9 +67,9 @@
 
       <!-- 2 -->
       <section id="anatomia" aria-labelledby="h-anatomia">
-        <p class="eyebrow">02 · Cómo se ve a mano <span class="tiempo" data-seccion="anatomia">· 3 min de lectura</span></p>
+        <p class="eyebrow">02 · Cómo se ve una skill <span class="tiempo" data-seccion="anatomia">· 3 min de lectura</span></p>
         <h2 id="h-anatomia">Anatomía de un SKILL.md</h2>
-        <p>Dos partes: <strong>frontmatter</strong> entre líneas <code>---</code> (en la primera línea del archivo) y <strong>cuerpo</strong> en Markdown.</p>
+        <p>Dos partes: <strong>frontmatter</strong> entre líneas <code>---</code> y <strong>cuerpo</strong> en Markdown.</p>
 
         <div class="anatomia">
           <div class="code">
@@ -115,37 +115,37 @@ description: Chequeo rápido de accesibilidad de un
 
       <!-- 3 -->
       <section id="comparacion" aria-labelledby="h-comparacion">
-        <p class="eyebrow">03 · Skill - Agente - CLAUDE.md <span class="tiempo" data-seccion="comparacion">· 3 min de lectura</span></p>
-        <h2 id="h-comparacion">Skill - Agente - CLAUDE.md</h2>
-        <p>No compiten: se combinan.</p>
+        <p class="eyebrow">03 · Skill vs otros <span class="tiempo" data-seccion="comparacion">· 3 min de lectura</span></p>
+        <h2 id="h-comparacion">claude.md vs agentes vs skill</h2>
+        <p>La verdad es que no compiten: tienen propósitos distintos.</p>
 
         <div class="piezas">
           <article class="card pieza">
             <h3 class="label">CLAUDE.md</h3>
             <p class="pregunta">¿Qué debe saber Claude siempre?</p>
-            <p>Reglas que aplican en toda conversación. La documentación recomienda menos de 200 líneas.</p>
+            <p>Reglas generales del proyecto. Instrucciones permanentes. Se carga en la sesión y queda en el contexto.</p>
             <p class="carga"><span class="carga__k">Ejemplo</span> «Usamos TypeScript estricto»</p>
           </article>
           <article class="card pieza">
-            <h3 class="label">Subagente</h3>
-            <p class="pregunta">¿Quién lo hace sin llenar mi conversación?</p>
-            <p>Un asistente con su propia ventana de contexto. Devuelve un resumen.</p>
+            <h3 class="label">Agente (Subagente)</h3>
+            <p class="pregunta">¿Quién lo hace sin llenar mi contexto?</p>
+            <p>Un asistente con su propia ventana de contexto. Aislado. Trabajo pesado o paralelo. Devuelve un resumen.</p>
             <p class="carga"><span class="carga__k">Ejemplo</span> Auditar 40 componentes y recibir solo las conclusiones</p>
           </article>
           <article class="card pieza">
             <h3 class="label">Skill</h3>
             <p class="pregunta">¿Cómo se hace esta tarea?</p>
-            <p>Un procedimiento o conocimiento reutilizable, escrito en un <code>SKILL.md</code>. Claude lo carga cuando lo necesita.</p>
+            <p>Un procedimiento o conocimiento reutilizable, escrito en un <code>SKILL.md</code>. Claude lo carga cuando coincide con lo solicitado.</p>
             <p class="carga"><span class="carga__k">Ejemplo</span> «Revisar accesibilidad en 7 pasos»</p>
           </article>
         </div>
 
        
 
-        <h3 class="label">Cómo se combinan</h3>
+        <h3 class="label">Trabajan en conjunto</h3>
         <ul class="lista-ok">
-          <li>Una skill puede ejecutarse dentro de un subagente con <code>context: fork</code>.</li>
-          <li>Cuando una sección de CLAUDE.md crece hasta ser un procedimiento, conviene pasarla a una skill.</li>
+          <li>Skills y agentes trabajan dentro del marco fijado por Claude.md.</li>
+          <li>Se deben cuidar instrucciones contradictorias y solapadas entre si.</li>
         </ul>
         <p class="source">Fuentes oficiales:
           <a href="https://code.claude.com/docs/en/features-overview">Extend Claude Code (features overview)</a> ·
@@ -174,7 +174,9 @@ description: Chequeo rápido de accesibilidad de un
             <h3 class="label label--amber">Mejor otra opción si</h3>
             <ul class="lista-no">
               <li>Es una regla corta y siempre aplicable → <strong>CLAUDE.md</strong></li>
-              <li>Debe cumplirse sí o sí → <strong>hook</strong></li>
+              <li>Es una tarea que se hará solo una vez → <strong>Prompt</strong></li>
+              <li>Debe cumplirse sí o sí, accion automática garantizada → <strong>Hook</strong></li>
+              <li>Se necesita aislar contexto o paralelizar → <strong>Subagente</strong></li>
             </ul>
           </div>
         </div>
@@ -192,20 +194,20 @@ description: Chequeo rápido de accesibilidad de un
       <!-- 5 -->
       <section id="crear" aria-labelledby="h-crear">
         <p class="eyebrow">05 · Cómo crear una skill <span class="tiempo" data-seccion="crear">· 3 min de lectura</span></p>
-        <h2 id="h-crear">Crearla con Claude Code</h2>
+        <h2 id="h-crear">Crearla en Claude Code</h2>
         <p>Tres caminos. Todos terminan en un <code>SKILL.md</code> editable.</p>
 
         <ol class="pasos3">
           <li class="card">
-            <h3 class="label">A · A mano</h3>
+            <h3 class="label">1 · A mano</h3>
             <p>Crea la carpeta, escribe el archivo y prueba.</p>
           </li>
           <li class="card">
-            <h3 class="label">B · Que Claude la escriba</h3>
+            <h3 class="label">2 · Que Claude la escriba</h3>
             <p>Describe el procedimiento y pídele el <code>SKILL.md</code>. Usa el <a href="#prompt-skill">prompt de la sección 6</a>. Es la demo en vivo.</p>
           </li>
           <li class="card">
-            <h3 class="label">C · Plugin skill-creator</h3>
+            <h3 class="label">3 · Plugin skill-creator</h3>
             <p>Plugin oficial que automatiza el ciclo de creación y evaluación de skills.</p>
           </li>
         </ol>
@@ -243,33 +245,36 @@ mkdir -p .claude/skills/mi-skill
       <section id="buenas-practicas" aria-labelledby="h-bp">
         <p class="eyebrow">06 · Buenas prácticas <span class="tiempo" data-seccion="buenas-practicas">· 3 min de lectura</span></p>
         <h2 id="h-bp">Buenas prácticas y prompt para generar skills</h2>
-        <p>La <code>description</code> decide cuándo se activa la skill.</p>
-
-        <div class="par">
-          <div class="code code--coral">
-            <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>description débil</span></div>
-<pre tabindex="0" role="region" aria-label="Ejemplo de description débil"><code>description: Revisa accesibilidad.</code></pre>
-            <p class="nota nota--coral">Sin frases reales ni límites de uso.</p>
+        <p>Se debe seguir un <code>patrón claro</code> para crear skills efectivas.</p>
+<div class="bp-split">
+          <div class="bp-split__col">
+            <h3 class="label">Reglas rápidas</h3>
+            <ul class="chips chips--col" aria-label="Reglas rápidas">
+              <li class="chip chip--ok">Directorio en minúsculas con guiones, igual al <code>name</code></li>
+              <li class="chip chip--ok">Campo <code>description</code> es el más importante</li>
+              <li class="chip chip--ok">Se debe indicar qué hace y cuándo usarla, en ese orden</li>
+              <li class="chip chip--ok">Cuerpo conciso, checklist claro y en orden</li>
+              <li class="chip chip--ok">Archivos de apoyo enlazados directo desde <code>SKILL.md</code> (un solo nivel)</li>
+            </ul>
           </div>
-          <div class="code code--teal">
-            <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>description fuerte</span></div>
+          <div class="bp-split__col">
+            <h3 class="label">Ejemplos de description</h3>
+            <div class="code code--coral">
+              <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>description débil</span></div>
+<pre tabindex="0" role="region" aria-label="Ejemplo de description débil"><code>description: Revisa accesibilidad.</code></pre>
+              <p class="nota nota--coral">Sin frases reales ni límites de uso.</p>
+            </div>
+            <div class="code code--teal">
+              <div class="code__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>description fuerte</span></div>
 <pre tabindex="0" role="region" aria-label="Ejemplo de description fuerte"><code>description: Chequeo rápido de
   accesibilidad de un componente. Úsala
   cuando pregunten "¿este componente es
   accesible?". Para una auditoría completa,
   usa revision-a11y.</code></pre>
-            <p class="nota nota--teal">Qué hace, cuándo usarla y a qué derivar.</p>
+              <p class="nota nota--teal">Qué hace, cuándo usarla y a qué derivar.</p>
+            </div>
           </div>
         </div>
-
-        <h3 class="label">Reglas rápidas</h3>
-        <ul class="chips" aria-label="Reglas rápidas">
-          <li class="chip">Qué hace y cuándo usarla, en ese orden</li>
-          <li class="chip">Cuerpo conciso</li>
-          <li class="chip">Archivos de apoyo enlazados directo desde <code>SKILL.md</code> (un solo nivel)</li>
-          <li class="chip">Directorio en minúsculas con guiones, igual al <code>name</code></li>
-          <li class="chip">Reglas obligatorias: usa hooks</li>
-        </ul>
 
         <h3 class="label" id="prompt-skill">Prompt para que Claude genere una skill</h3>
         <div class="code">
@@ -283,10 +288,10 @@ Salida esperada: &lt;formato del resultado&gt;
 
 Requisitos:
 - Frontmatter con solo name y description.
-- name en minúsculas con guiones, igual al directorio.
+- name en minúsculas con guiones, igual al directorio. máximo 64 caracteres.
 - description: qué hace y cuándo usarla, con 3-5 frases reales
-  que diría un usuario. Menos de 1.000 caracteres.
-- SKILL.md corto (menos de 150 líneas). Si hay checklists largos,
+  que diría un usuario. Menos de 500 caracteres. No debe pasar los 1.024 caracteres.
+- SKILL.md corto (máximo 150 líneas). Si hay checklists largos,
   muévelos a references/ y enlázalos indicando cuándo leerlos.
 - No inventes datos ni criterios que no puedas respaldar.
 - Al terminar, dime cómo probarla con una frase natural.</code></pre>
@@ -297,21 +302,21 @@ Requisitos:
       <!-- 7 -->
       <section id="tokens" aria-labelledby="h-tokens">
         <p class="eyebrow">07 · Tokens <span class="tiempo" data-seccion="tokens">· 3 min de lectura</span></p>
-        <h2 id="h-tokens">Costo y cómo gastar menos</h2>
+        <h2 id="h-tokens">Costos y cómo gastar menos</h2>
         <p>Una skill no pesa siempre lo mismo. Se carga en <strong>tres niveles</strong>, de menos a más contexto: como un índice, el capítulo y los anexos.</p>
 
         <ol class="niveles">
           <li class="nivel">
             <span class="nivel__n">Nivel 1 · el índice</span>
             <strong>Siempre</strong>
-            <span class="nivel__q"><code>name</code> y <code>description</code> de cada skill</span>
+            <span class="nivel__q">Gasto en reposo de <code>name</code> y <code>description</code> de cada skill</span>
             <span class="nivel__c">≈ 100 tokens por skill</span>
           </li>
           <li class="nivel">
             <span class="nivel__n">Nivel 2 · el capítulo</span>
             <strong>Al usarla</strong>
             <span class="nivel__q">El <code>SKILL.md</code> completo</span>
-            <span class="nivel__c">Recomendado: menos de 5.000 tokens y 500 líneas</span>
+            <span class="nivel__c">Recomendado: menos de 5.000 tokens y 150 líneas</span>
           </li>
           <li class="nivel">
             <span class="nivel__n">Nivel 3 · los anexos</span>
@@ -326,13 +331,13 @@ Requisitos:
         <figure class="figura">
           <div class="barras" role="img" aria-label="Líneas de instrucciones cargadas al invocar. revision-a11y: 144 líneas, todas siempre. revision-a11y-liviana: 52 líneas siempre, y hasta 153 líneas más solo si Claude lee los archivos de apoyo. Escala en líneas, no en tokens.">
             <div class="barra-fila">
-              <span class="barra-nombre">revision-a11y (todo en el nivel 2)</span>
-              <div class="barra-pista"><span class="barra-seg barra-seg--base" style="--w:70.2%">144 líneas · siempre al invocar</span></div>
+              <span class="barra-nombre">revision-a11y (todo en el skill.md)</span>
+              <div class="barra-pista"><span class="barra-seg barra-seg--base" style="--w:89%">144 líneas · siempre al invocar</span></div>
             </div>
             <div class="barra-fila">
-              <span class="barra-nombre">revision-a11y-liviana (detalle en el nivel 3)</span>
+              <span class="barra-nombre">revision-a11y-liviana (archivos referenciados)</span>
               <div class="barra-pista">
-                <span class="barra-seg barra-seg--liviana" style="--w:25.4%">52</span><span class="barra-seg barra-seg--opcional" style="--w:74.6%">hasta +153 · solo si Claude las lee</span>
+                <span class="barra-seg barra-seg--liviana" style="--w:25.4%">59 lineas</span><span class="barra-seg barra-seg--opcional" style="--w:74.6%">+153 lineas movidas al nivel 3 · solo si claude las lee</span>
               </div>
             </div>
           </div>
@@ -343,6 +348,7 @@ Requisitos:
           <li><strong>Mueve el detalle al nivel 3.</strong> <code>SKILL.md</code> con pasos y criterios; checklists en archivos aparte.</li>
           <li><strong>Escribe descripciones precisas, no largas.</strong> El nivel 1 se paga en cada turno.</li>
           <li><strong>Flujos manuales:</strong> con <code>disable-model-invocation: true</code> la descripción ni siquiera entra al contexto.</li>
+          <li><strong>Comprueba cuánto gastan:</strong> con <code>/context</code> luego de ejecutarlas. (Considerar limpiar el context de cada sesión antes de la invocación) con <code>/clear</code>.</li>
         </ul>
 
         <p class="source">Fuentes oficiales:

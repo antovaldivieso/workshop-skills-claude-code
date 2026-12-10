@@ -22,7 +22,8 @@
 - Los `div`/`span` pasan a `<button type="button">`, con `aria-pressed` en la
   estrella y un nombre accesible (por ejemplo `aria-label="Favorito"`).
 - La segunda revisión debe decir qué hallazgos quedaron resueltos y dar un
-  veredicto con menos críticos (idealmente 0).
+  veredicto con menos críticos (idealmente 0). Seguirá apareciendo el contraste
+  del estado activo (Medio), porque no era un arreglo crítico.
 - En el navegador, Tab llega a ambos controles y Enter/Espacio los activan.
 - Si falta tiempo, corrige solo el botón "Comprar".
 - Una revisión estática no sustituye probar con un lector de pantalla.

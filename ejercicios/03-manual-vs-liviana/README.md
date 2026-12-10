@@ -8,9 +8,12 @@
 
    > /revision-a11y ejemplos/modal-sin-foco.html
 
-2. Compara el informe con el del ejercicio 1: ¿cuál es más largo?
-   ¿cuál se lee más rápido?
-3. Responde en voz alta: ¿cuándo usarías cada una?
+2. Pide ahora la versión rápida sobre el mismo archivo, con una frase natural:
+
+   > ¿Este modal es accesible? `ejemplos/modal-sin-foco.html`
+
+3. Compara los dos informes: ¿cuál es más largo? ¿cuál se lee más rápido?
+4. Responde en voz alta: ¿cuándo usarías cada una?
 
 ---
 
@@ -22,6 +25,6 @@
   Úsala mientras desarrollas.
 - `/nombre` fuerza una skill concreta; la frase natural deja que Claude elija
   según la `description`.
-- Críticos esperados en el modal: sin gestión de foco, sin Escape, sin
-  `role="dialog"` y `outline: none`.
+- Hallazgos esperados en el modal: sin gestión de foco (Crítico); sin Escape,
+  sin `role="dialog"` y `outline: none` (Alto). Ambas skills deben detectarlos.
 - Opcional, si sobra tiempo: mide el contexto con `/context` después de cada una.

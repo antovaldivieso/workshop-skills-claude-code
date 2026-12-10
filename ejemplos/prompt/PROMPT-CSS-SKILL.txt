@@ -1,0 +1,27 @@
+Crea una skill para Claude Code en .claude/skills/revision-css/SKILL.md.
+
+Tarea que debe resolver: revisar el CSS de un componente y devolver hallazgos
+accionables, no una lista genérica. Debe detectar:
+- Especificidad excesiva (selectores largos, anidamiento profundo, ids, selectores encadenados que obligan a ganar con más especificidad).
+- Uso de !important y qué lo está forzando.
+- Valores mágicos sin variable: colores, espaciados, tamaños de fuente,
+  radios, sombras y z-index.
+- Duplicación: declaraciones o bloques repetidos que podrían unificarse.
+- Estilos sin usar: selectores que no coinciden con el HTML/JSX del componente.
+Quién la usa y cuándo: desarrolladores frontend, al revisar el CSS de un componente.
+Entrada que recibe: frase natural + ruta del CSS del componente. Si existe
+un archivo de tokens (por ejemplo tokens.css) o el marcado del componente
+(HTML/JSX), debe leerlos para comparar.
+Salida esperada: informe con veredicto, hallazgos priorizados y, para cada uno, el fragmento real, el motivo y el cambio mínimo recomendado (con código si es corto).
+
+Requisitos:
+- Frontmatter con solo name y description.
+- name en minúsculas con guiones, igual al directorio. Máximo 64 caracteres.
+- description: qué hace y cuándo usarla, con 3-5 frases reales
+  que diría un usuario. Menos de 500 caracteres. No debe pasar los 1.024.
+- SKILL.md corto (máximo 150 líneas). Si hay checklists largos,
+  muévelos a references/ y enlázalos directo desde SKILL.md,
+  indicando cuándo leerlos.
+- Solo reporta y recomienda: no modifiques los archivos CSS sin aprobación.
+- No inventes datos ni criterios que no puedas respaldar.
+- Al terminar, dime cómo probarla con una frase natural.
